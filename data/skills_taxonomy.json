@@ -1,0 +1,46 @@
+{
+  "technical_skills": {
+    "programming_languages": [
+      "Python", "JavaScript", "Java", "C++", "C#", "Go", "Rust",
+      "TypeScript", "Ruby", "PHP", "Swift", "Kotlin", "Scala"
+    ],
+    "web_development": [
+      "React", "Angular", "Vue.js", "Node.js", "Django", "Flask",
+      "FastAPI", "Express.js", "HTML", "CSS", "REST APIs", "GraphQL"
+    ],
+    "data_science": [
+      "Machine Learning", "Deep Learning", "NLP", "Computer Vision",
+      "TensorFlow", "PyTorch", "Scikit-learn", "Pandas", "NumPy",
+      "Data Visualization", "Statistical Analysis", "A/B Testing"
+    ],
+    "cloud_devops": [
+      "AWS", "Azure", "GCP", "Docker", "Kubernetes", "Terraform",
+      "CI/CD", "Jenkins", "GitHub Actions", "Linux", "Networking"
+    ],
+    "databases": [
+      "SQL", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch",
+      "DynamoDB", "Cassandra", "Neo4j"
+    ]
+  },
+  "soft_skills": [
+    "Communication", "Leadership", "Problem Solving", "Teamwork",
+    "Critical Thinking", "Adaptability", "Time Management",
+    "Creativity", "Emotional Intelligence", "Conflict Resolution",
+    "Negotiation", "Presentation Skills", "Project Management"
+  ],
+  "certifications": {
+    "cloud": [
+      "AWS Solutions Architect", "AWS Developer", "Azure Administrator",
+      "GCP Professional Cloud Architect", "Kubernetes Administrator"
+    ],
+    "data": [
+      "Google Data Analytics", "IBM Data Science", "Tableau Desktop Specialist"
+    ],
+    "security": [
+      "CISSP", "CEH", "CompTIA Security+", "OSCP"
+    ],
+    "project_management": [
+      "PMP", "Scrum Master", "PRINCE2", "Six Sigma"
+    ]
+  }
+}

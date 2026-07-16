@@ -1,0 +1,32 @@
+{
+  "resources": [
+    {
+      "skill": "Python",
+      "resource_type": "course",
+      "platform": "Coursera",
+      "title": "Python for Everybody",
+      "level": "beginner"
+    },
+    {
+      "skill": "Machine Learning",
+      "resource_type": "course",
+      "platform": "Coursera",
+      "title": "Machine Learning Specialization",
+      "level": "intermediate"
+    },
+    {
+      "skill": "Docker",
+      "resource_type": "course",
+      "platform": "Udemy",
+      "title": "Docker Mastery",
+      "level": "beginner"
+    },
+    {
+      "skill": "Kubernetes",
+      "resource_type": "course",
+      "platform": "Udemy",
+      "title": "Kubernetes for Beginners",
+      "level": "intermediate"
+    }
+  ]
+}

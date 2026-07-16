@@ -1,0 +1,28 @@
+{
+  "jobs": [
+    {
+      "title": "Machine Learning Engineer",
+      "required_skills": ["Python", "TensorFlow", "PyTorch", "Machine Learning", "SQL"],
+      "experience_level": "mid",
+      "industry": "Technology"
+    },
+    {
+      "title": "Full Stack Developer",
+      "required_skills": ["JavaScript", "React", "Node.js", "SQL", "REST APIs"],
+      "experience_level": "mid",
+      "industry": "Technology"
+    },
+    {
+      "title": "Data Analyst",
+      "required_skills": ["SQL", "Python", "Data Visualization", "Statistical Analysis"],
+      "experience_level": "entry",
+      "industry": "Technology"
+    },
+    {
+      "title": "Cloud DevOps Engineer",
+      "required_skills": ["AWS", "Docker", "Kubernetes", "Terraform", "CI/CD"],
+      "experience_level": "senior",
+      "industry": "Technology"
+    }
+  ]
+}
