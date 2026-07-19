@@ -8,17 +8,18 @@ class Settings(BaseSettings):
     """Application settings"""
 
     # API Keys
-    OPENAI_API_KEY: str = ""
+    GEMINI_API_KEY: str = ""
+    OPENAI_API_KEY: Optional[str] = None
     ANTHROPIC_API_KEY: Optional[str] = None
 
     # LLM Configuration
-    LLM_MODEL: str = "gpt-4-turbo-preview"
+    LLM_MODEL: str = "gemini-2.5-flash"
     LLM_TEMPERATURE: float = 0.7
     MAX_TOKENS: int = 4096
 
     # Vector Store
     CHROMA_PERSIST_DIR: str = "./chroma_db"
-    EMBEDDING_MODEL: str = "text-embedding-3-small"
+    EMBEDDING_MODEL: str = "models/gemini-embedding-001"
 
     # Agent Configuration
     MAX_AGENT_ITERATIONS: int = 10

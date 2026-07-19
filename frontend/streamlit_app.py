@@ -12,6 +12,10 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 if "skills" not in st.session_state:
     st.session_state.skills = []
+if "resume_analysis" not in st.session_state:
+    st.session_state.resume_analysis = ""
+if "target_job" not in st.session_state:
+    st.session_state.target_job = ""
 
 
 def main():
@@ -44,6 +48,7 @@ def main():
                     )
                     if response.status_code == 200:
                         st.success("Resume analyzed!")
+                        st.session_state.resume_analysis = response.json().get("analysis", "")
                         st.json(response.json())
 
         st.subheader("Your Skills")
@@ -58,7 +63,9 @@ def main():
             st.success(f"Updated {len(st.session_state.skills)} skills")
 
         st.subheader("Target Job")
-        target_job = st.text_input("What job are you targeting?")
+        st.session_state.target_job = st.text_input(
+            "What job are you targeting?", value=st.session_state.target_job
+        )
 
         st.subheader("Quick Actions")
         col1, col2 = st.columns(2)
@@ -107,11 +114,23 @@ def main():
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
                 try:
+                    context_lines = []
+                    if st.session_state.skills:
+                        context_lines.append(f"My current skills: {', '.join(st.session_state.skills)}")
+                    if st.session_state.target_job:
+                        context_lines.append(f"My target job: {st.session_state.target_job}")
+                    if st.session_state.resume_analysis:
+                        context_lines.append(f"My resume analysis: {st.session_state.resume_analysis}")
+
+                    full_message = prompt
+                    if context_lines:
+                        full_message = "\n".join(context_lines) + f"\n\nQuestion: {prompt}"
+
                     response = requests.post(
                         f"{API_URL}/chat",
                         json={
                             "user_id": st.session_state.user_id,
-                            "message": prompt
+                            "message": full_message
                         }
                     )
                     if response.status_code == 200:
@@ -126,34 +145,35 @@ def main():
                 except Exception as e:
                     st.error(f"Error: {str(e)}")
 
-    st.markdown("---")
-    st.header("🚀 Features")
+    if not st.session_state.messages:
+        st.markdown("---")
+        st.header("🚀 Features")
 
-    col1, col2, col3, col4 = st.columns(4)
+        col1, col2, col3, col4 = st.columns(4)
 
-    with col1:
-        st.markdown("""
-        ### 📊 Skill Analysis
-        Upload your resume and get AI-powered skill extraction and assessment.
-        """)
+        with col1:
+            st.markdown("""
+            ### 📊 Skill Analysis
+            Upload your resume and get AI-powered skill extraction and assessment.
+            """)
 
-    with col2:
-        st.markdown("""
-        ### 🎯 Job Matching
-        Find jobs that best match your skills and preferences.
-        """)
+        with col2:
+            st.markdown("""
+            ### 🎯 Job Matching
+            Find jobs that best match your skills and preferences.
+            """)
 
-    with col3:
-        st.markdown("""
-        ### 📈 Gap Analysis
-        Identify skill gaps between you and your target roles.
-        """)
+        with col3:
+            st.markdown("""
+            ### 📈 Gap Analysis
+            Identify skill gaps between you and your target roles.
+            """)
 
-    with col4:
-        st.markdown("""
-        ### 📚 Learning Paths
-        Get personalized learning recommendations to close skill gaps.
-        """)
+        with col4:
+            st.markdown("""
+            ### 📚 Learning Paths
+            Get personalized learning recommendations to close skill gaps.
+            """)
 
 
 if __name__ == "__main__":

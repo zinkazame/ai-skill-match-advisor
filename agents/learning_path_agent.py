@@ -2,7 +2,7 @@
 
 from langchain.agents import AgentExecutor, create_openai_functions_agent
 from langchain.prompts import ChatPromptTemplate, MessagesPlaceholder
-from langchain.schema import SystemMessage
+from langchain_core.messages import SystemMessage
 from core.llm_config import get_creative_llm
 from core.tools import get_learning_resources
 from langchain.tools import Tool

@@ -2,7 +2,7 @@
 
 from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated, Sequence, Dict, Any, List
-from langchain.schema import BaseMessage, HumanMessage, AIMessage
+from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 import operator
 
 from agents.skill_analyzer_agent import SkillAnalyzerAgent
@@ -52,7 +52,7 @@ class CareerAdvisorOrchestrator:
         workflow.add_node("skill_analysis", self._run_skill_analysis)
         workflow.add_node("job_matching", self._run_job_matching)
         workflow.add_node("gap_analysis", self._run_gap_analysis)
-        workflow.add_node("learning_path", self._run_learning_path)
+        workflow.add_node("learning_path_node", self._run_learning_path)
         workflow.add_node("career_coaching", self._run_career_coaching)
         workflow.add_node("synthesize", self._synthesize_response)
 
@@ -65,14 +65,14 @@ class CareerAdvisorOrchestrator:
                 "skill_analysis": "skill_analysis",
                 "job_matching": "job_matching",
                 "gap_analysis": "gap_analysis",
-                "learning_path": "learning_path",
+                "learning_path": "learning_path_node",
                 "career_coaching": "career_coaching",
                 "synthesize": "synthesize"
             }
         )
 
         for agent in ["skill_analysis", "job_matching", "gap_analysis",
-                      "learning_path", "career_coaching"]:
+                      "learning_path_node", "career_coaching"]:
             workflow.add_edge(agent, "synthesize")
 
         workflow.add_edge("synthesize", END)
@@ -86,9 +86,18 @@ class CareerAdvisorOrchestrator:
             state["next_agent"] = "career_coaching"
             return state
 
-        last_message = messages[-1].content.lower()
+        full_message = messages[-1].content.lower()
 
-        if any(word in last_message for word in ["resume", "skills", "experience"]):
+        # The frontend prepends context (resume analysis, skills, target job)
+        # before the actual question. That context often contains words like
+        # "skills" or "resume" many times over, which would otherwise hijack
+        # routing. Only look at the part after "question:" for routing.
+        if "question:" in full_message:
+            last_message = full_message.split("question:")[-1]
+        else:
+            last_message = full_message
+
+        if any(word in last_message for word in ["skills", "experience"]):
             state["next_agent"] = "skill_analysis"
         elif any(word in last_message for word in ["job", "position", "role", "opportunity"]):
             state["next_agent"] = "job_matching"

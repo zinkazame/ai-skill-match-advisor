@@ -1,24 +1,24 @@
 """LLM Configuration and Initialization"""
 
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from config.settings import settings
 
 
 def get_llm(model: str = None, temperature: float = None):
     """Get configured LLM instance"""
-    return ChatOpenAI(
+    return ChatGoogleGenerativeAI(
         model=model or settings.LLM_MODEL,
         temperature=temperature if temperature is not None else settings.LLM_TEMPERATURE,
-        api_key=settings.OPENAI_API_KEY,
-        max_tokens=settings.MAX_TOKENS
+        google_api_key=settings.GEMINI_API_KEY,
+        max_output_tokens=settings.MAX_TOKENS
     )
 
 
 def get_embeddings():
     """Get embeddings model"""
-    return OpenAIEmbeddings(
+    return GoogleGenerativeAIEmbeddings(
         model=settings.EMBEDDING_MODEL,
-        api_key=settings.OPENAI_API_KEY
+        google_api_key=settings.GEMINI_API_KEY
     )
 
 
