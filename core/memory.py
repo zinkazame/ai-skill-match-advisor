@@ -1,6 +1,5 @@
 """Memory management for agents"""
 
-from langchain.memory import ConversationBufferWindowMemory
 from langchain_community.vectorstores import Chroma
 from core.llm_config import get_embeddings
 from config.settings import settings
@@ -13,10 +12,6 @@ class AgentMemory:
 
     def __init__(self, user_id: str):
         self.user_id = user_id
-        self.conversation_memory = ConversationBufferWindowMemory(
-            k=20,
-            return_messages=True
-        )
         self.user_profile: Dict[str, Any] = {}
         self.skill_history: List[Dict] = []
         self.job_matches: List[Dict] = []
